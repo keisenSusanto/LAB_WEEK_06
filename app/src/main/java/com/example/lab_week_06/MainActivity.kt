@@ -1,6 +1,7 @@
 package com.example.lab_week_06
 
 import android.os.Bundle
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -15,8 +16,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private val catAdapter by lazy {
-        // GlideImageLoader adalah implementasi dari ImageLoader (nanti bikin)
-        CatAdapter(layoutInflater, GlideImageLoader(this))
+        // GlideImageLoader adalah implementasi dari ImageLoader
+        // Kita passing juga OnClickListener untuk handle klik item
+        CatAdapter(layoutInflater, GlideImageLoader(this), object : CatAdapter.OnClickListener {
+            override fun onItemClick(cat: CatModel) = showSelectionDialog(cat)
+        })
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -59,5 +63,14 @@ class MainActivity : AppCompatActivity() {
                 )
             )
         )
+    }
+
+    // Fungsi untuk pop-up dialog ketika item di klik
+    private fun showSelectionDialog(cat: CatModel) {
+        AlertDialog.Builder(this)
+            .setTitle("Cat Selected")
+            .setMessage("You have selected cat ${cat.name}")
+            .setPositiveButton("OK") { _, _ -> }
+            .show()
     }
 }
